@@ -11,7 +11,7 @@ export const SITE = {
   brand: 'VESPER',
   tagline: 'Florida homes, shown as they are',
   // Production domain — used for canonical URLs, sitemap and OG tags.
-  url: 'https://bocaelitproperties.com',
+  url: 'https://bocaeliteproperties.com',
 
   // TODO: real brokerage details required by Florida advertising rules.
   legalName: 'TODO — registered brokerage name',
