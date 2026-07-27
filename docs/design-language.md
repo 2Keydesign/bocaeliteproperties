@@ -1,21 +1,21 @@
 ---
 tags: [design-system, design-language]
-project: VESPER (Florida Super-Luxury Real Estate)
+project: BOCA ELITE PROPERTIES (Florida Super-Luxury Real Estate)
 version: 1.0
 created: 2026-07-23
 ---
 
-# VESPER — Tasarım Dili Dokümanı
+# BOCA ELITE PROPERTIES — Tasarım Dili Dokümanı
 
 ## Konumlandırma
 
-**VESPER**, Florida'nın süper lüks emlak pazarı için kurulan bir editoryal-mimari markadır. İsim, "vesper" (akşam yıldızı / alacakaranlık duası) kelimesinden gelir — gökyüzünün gündüzden geceye geçtiği, sıcak iç mekân ışığının soğuk lacivert-mor gökyüzüne karşı ilk kez görünür olduğu o tek anı temsil eder. Pinterest panosundaki dusk/blue-hour estetiği burada tek bir donmuş fotoğraf anı değil, sitenin kendisinin **yaşadığı bir zaman döngüsüdür**: kullanıcı kaydırdıkça gün ışığı gerçekten değişir. VESPER, rakiplerin ortak diline (gece havuzu + altın serif + tarayıcı mockup) bilinçli olarak sırtını döner: kategori klişesi haline gelmiş "gold-on-black villa photo" formülünü, Florida'ya özgü, tarihsel olarak doğrulanabilir bir renk kimliğine (Horowitz Tropical Deco), editoryal-dergi tipografi hiyerarşisine ve mülkü "satılık ürün" değil "yaşanacak coğrafya" olarak sunan sinematik bir anlatı yapısına dönüştürür. Site, emlak sitesi değil; **Florida ışığının kendisini konu alan bir kısa film / dergi** gibi hissettirmelidir. Marka sesi: sıfat değil, sayı; süsleme değil, hassasiyet ("180 derece kesintisiz Atlantik ufku" — "muhteşem manzara" değil).
+**BOCA ELITE PROPERTIES**, Florida'nın süper lüks emlak pazarı için kurulan bir editoryal-mimari markadır. İsim, markanın çalıştığı coğrafyayı doğrudan adlandırır: Boca Raton ve çevresindeki Güneydoğu Florida sahil şeridi. Görsel kimliğin çekirdeğinde ise alacakaranlık (dusk / blue-hour) anı durur — gökyüzünün gündüzden geceye geçtiği, sıcak iç mekân ışığının soğuk lacivert-mor gökyüzüne karşı ilk kez görünür olduğu o tek an. Pinterest panosundaki dusk/blue-hour estetiği burada tek bir donmuş fotoğraf anı değil, sitenin kendisinin **yaşadığı bir zaman döngüsüdür**: kullanıcı kaydırdıkça gün ışığı gerçekten değişir. Marka, rakiplerin ortak diline (gece havuzu + altın serif + tarayıcı mockup) bilinçli olarak sırtını döner: kategori klişesi haline gelmiş "gold-on-black villa photo" formülünü, Florida'ya özgü, tarihsel olarak doğrulanabilir bir renk kimliğine (Horowitz Tropical Deco), editoryal-dergi tipografi hiyerarşisine ve mülkü "satılık ürün" değil "yaşanacak coğrafya" olarak sunan sinematik bir anlatı yapısına dönüştürür. Site, emlak sitesi değil; **Florida ışığının kendisini konu alan bir kısa film / dergi** gibi hissettirmelidir. Marka sesi: sıfat değil, sayı; süsleme değil, hassasiyet ("180 derece kesintisiz Atlantik ufku" — "muhteşem manzara" değil).
 
 ## Renk
 
-**Vesper Ink** `#14121C` — birincil karanlık zemin; gerçek Miami alacakaranlık gökyüzünden alınan lacivert-mor tonlu neredeyse-siyah. Fotoğraf üstü overlay'lerde ve karanlık bölümlerde ana zemin.
+**Dusk Ink** `#14121C` — birincil karanlık zemin; gerçek Miami alacakaranlık gökyüzünden alınan lacivert-mor tonlu neredeyse-siyah. Fotoğraf üstü overlay'lerde ve karanlık bölümlerde ana zemin.
 **Ivory Sand** `#F4EEE4` — sıcak nötr; aydınlık/editoryal bölümlerin zemini, karanlık zeminde birincil metin rengi.
-**Vesper Gold** `#C9A468` — lüks noktalama aksanı; yalnızca CTA, fiyat açılışları, ince ayraç çizgileri ve logoda — kompozisyonun asla %8'ini geçmez.
+**Boca Gold** `#C9A468` — lüks noktalama aksanı; yalnızca CTA, fiyat açılışları, ince ayraç çizgileri ve logoda — kompozisyonun asla %8'ini geçmez.
 **Horowitz Coral** `#C97B63` — yerel-otantik ikinci aksan; Leonard Horowitz'in Miami Tropical Deco paletinden desatüre edilmiş gün batımı tonu; hover/underline ve bölge hikâyesi bölümünde kullanılır. Gold ile asla aynı kompozisyonda baskın şekilde bir arada durmaz.
 **Intracoastal Teal** `#1B4A47` — üçüncü, çok nadir kullanılan derin destek tonu; su/dock temalı bölüm geçişlerinde arka plan gradyanı.
 
@@ -53,7 +53,7 @@ Navigasyon: yalnızca logo + tek menü ikonu, fotoğraf üstünde şeffaf, scrol
 
 ## Marka İşareti Konsepti
 
-Wordmark: "VESPER", Fraunces 300, geniş tracking, tamamı büyük harf, gold. İşaret: tek bir ince yatay çizginin ortasından geçen ve altında yansıyan bir "V" — ufuk çizgisinde batan güneş anını ve infinity pool/okyanus yüzeyindeki yansımayı temsil eder. Yükleme ekranında bu çizgi 0'dan 100'e dolar; "V" yalnızca tam dolduğunda tamamlanır.
+Wordmark: "BOCA ELITE PROPERTIES", Fraunces 300, geniş tracking, tamamı büyük harf, gold; üç kelime tek satırda kalır — dar ekranlarda sarmak yerine orantılı küçülür. İşaret: tek bir ince yatay çizgi (ufuk) ve hemen altında onun daha soluk yansıması — batan güneş anını ve infinity pool/okyanus yüzeyindeki yansımayı temsil eder. Yükleme ekranında üstteki çizgi 0'dan 100'e dolar; yansıma yalnızca çizgi tam dolduğunda belirir.
 
 ## Kaynaklar & Araştırma
 

@@ -1,4 +1,4 @@
-const KEY = 'vesper:saved';
+const KEY = 'boca:saved';
 
 function read() {
   try {
@@ -27,7 +27,7 @@ export function toggleSaved(id) {
   if (i === -1) ids.push(id);
   else ids.splice(i, 1);
   write(ids);
-  document.dispatchEvent(new CustomEvent('vesper:saved-changed', { detail: { ids } }));
+  document.dispatchEvent(new CustomEvent('boca:saved-changed', { detail: { ids } }));
   return ids.includes(id);
 }
 
@@ -54,6 +54,6 @@ export function initSaveButtons() {
     toggleSaved(btn.dataset.saveBtn);
   });
 
-  document.addEventListener('vesper:saved-changed', sync);
+  document.addEventListener('boca:saved-changed', sync);
   sync();
 }

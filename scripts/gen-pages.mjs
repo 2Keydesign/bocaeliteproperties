@@ -51,7 +51,7 @@ const listings = shell({
   file: 'listings.html',
   title: `Homes for sale in Southeast Florida | ${SITE.brand}`,
   desc:
-    'Every home VESPER currently represents in Southeast Florida — shown with real photography, full specifications on request.',
+    'Every home BOCA ELITE PROPERTIES currently represents in Southeast Florida — shown with real photography, full specifications on request.',
   active: 'listings',
   entry: '/src/listings.js',
   body: `${pageHead(
@@ -161,14 +161,14 @@ ${n.facts.map(([k, v]) => `            <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>
 // -------------------------------------------------------------------- about --
 const about = shell({
   file: 'about.html',
-  title: `About VESPER | ${SITE.brand}`,
+  title: `About | ${SITE.brand}`,
   desc:
-    'VESPER represents a small number of Southeast Florida homes and shows each one in full before a viewing is ever scheduled.',
+    'BOCA ELITE PROPERTIES represents a small number of Southeast Florida homes and shows each one in full before a viewing is ever scheduled.',
   active: 'about',
   body: `${pageHead(
     'About',
     'A short list, shown honestly',
-    'VESPER exists because the gap between how a home is marketed and how it actually looks has become absurd.'
+    'BOCA ELITE PROPERTIES exists because the gap between how a home is marketed and how it actually looks has become absurd.'
   )}
 
     <section class="section section--blobs">
@@ -205,10 +205,10 @@ const about = shell({
 // ------------------------------------------------------------------ contact --
 const contact = shell({
   file: 'contact.html',
-  title: `Contact VESPER | ${SITE.brand}`,
+  title: `Contact | ${SITE.brand}`,
   desc: 'Request a private viewing or ask for the full written specification on any home we represent.',
   active: 'contact',
-  body: `${pageHead('Contact', 'Talk to us', 'A VESPER associate replies within one business day.')}
+  body: `${pageHead('Contact', 'Talk to us', 'A BOCA ELITE PROPERTIES associate replies within one business day.')}
 
     <section class="section section--night contact section--blobs">
       <div class="contact__grid">
@@ -257,7 +257,7 @@ const contact = shell({
             <button type="submit" class="btn magnetic">Send request</button>
           </form>
           <div class="contact__success" id="contact-success" hidden>
-            <p>Request received. A VESPER associate will follow up within one business day.</p>
+            <p>Request received. A BOCA ELITE PROPERTIES associate will follow up within one business day.</p>
           </div>
           <p class="contact__privacy">
             We use what you send here only to answer your enquiry. See the
@@ -272,7 +272,7 @@ const contact = shell({
 const legal = shell({
   file: 'legal.html',
   title: `Privacy, terms & fair housing | ${SITE.brand}`,
-  desc: 'Privacy notice, terms of use, fair housing commitment and accessibility statement for VESPER.',
+  desc: 'Privacy notice, terms of use, fair housing commitment and accessibility statement for BOCA ELITE PROPERTIES.',
   active: '',
   body: `${pageHead('Legal', 'Privacy, terms & fair housing', '')}
 
@@ -280,7 +280,7 @@ const legal = shell({
       <div class="prose">
         <h2 id="fair-housing">Fair housing</h2>
         <p>
-          VESPER supports and complies with the federal Fair Housing Act and the Equal Opportunity Act, and
+          BOCA ELITE PROPERTIES supports and complies with the federal Fair Housing Act and the Equal Opportunity Act, and
           with Florida fair-housing law. We do not discriminate, and will not assist any party in
           discriminating, on the basis of race, colour, religion, sex, disability, familial status or
           national origin. If you believe you have been treated unfairly, you may file a complaint with the

@@ -1,5 +1,5 @@
 /**
- * Area guides for the Southeast Florida markets VESPER works in.
+ * Area guides for the Southeast Florida markets BOCA ELITE PROPERTIES works in.
  *
  * FAIR HOUSING NOTE — read before editing:
  * Under the U.S. Fair Housing Act, marketing copy must not steer buyers using

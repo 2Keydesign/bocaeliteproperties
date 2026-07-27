@@ -1,10 +1,10 @@
-# VESPER — Higgsfield Asset Üretim Prompt'ları
+# BOCA ELITE PROPERTIES — Higgsfield Asset Üretim Prompt'ları
 
 Tüm assetler Higgsfield MCP üzerinden fotogerçekçi/sinematik kalitede üretilir (gerçek mülk fotoğrafı yok — pazarlama/demo sitesi için sentetik high-end görsel). Gerçek envanter geldiğinde bu görseller gerçek mülk fotoğrafçılığıyla değiştirilecek.
 
 | name | type | aspect | kullanım |
 |---|---|---|---|
-| vesper-hero-flythrough | video | 21:9 | 01 Eşik arka plan flythrough |
+| boca-hero-flythrough | video | 21:9 | 01 Eşik arka plan flythrough |
 | flagship-port-royal-cantilever | image | 16:9 | 04 Amiral mülk — Naples/Port Royal stili |
 | flagship-mimo-tropical-modern | image | 16:9 | 04/05 — Miami MiMo stili |
 | flagship-palm-beach-estate-section | image | 16:9 | 04/05 — Palm Beach Estate Section stili |

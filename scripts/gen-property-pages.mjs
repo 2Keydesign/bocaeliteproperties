@@ -253,7 +253,7 @@ ${calculatorBlock(p)}
           <p class="eyebrow reveal-line">Enquire</p>
           <h2 class="h2 reveal-line">Arrange a private viewing</h2>
           <p class="deck deck--on-dark reveal-line">
-            Tell us when suits and a VESPER associate will confirm availability within one business day,
+            Tell us when suits and a BOCA ELITE PROPERTIES associate will confirm availability within one business day,
             along with the exact address and any documentation you need in advance.
           </p>
         </div>
@@ -279,7 +279,7 @@ ${calculatorBlock(p)}
             <button type="submit" class="btn magnetic">Request viewing</button>
           </form>
           <div class="contact__success" id="contact-success" hidden>
-            <p>Request received. A VESPER associate will follow up within one business day.</p>
+            <p>Request received. A BOCA ELITE PROPERTIES associate will follow up within one business day.</p>
           </div>
         </div>
       </div>

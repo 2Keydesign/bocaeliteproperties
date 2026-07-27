@@ -91,7 +91,7 @@ export function initListings() {
         ? `${rows.length} ${rows.length === 1 ? 'home' : 'homes'}`
         : `${rows.length} of ${PROPERTIES.length} ${PROPERTIES.length === 1 ? 'home' : 'homes'}`;
 
-    document.dispatchEvent(new CustomEvent('vesper:saved-changed'));
+    document.dispatchEvent(new CustomEvent('boca:saved-changed'));
     document.getElementById('empty-reset')?.addEventListener('click', reset);
   }
 
@@ -109,7 +109,7 @@ export function initListings() {
     el?.addEventListener('change', apply);
   });
   resetBtn?.addEventListener('click', reset);
-  document.addEventListener('vesper:saved-changed', () => {
+  document.addEventListener('boca:saved-changed', () => {
     if (fSavedOnly?.checked) apply();
   });
 

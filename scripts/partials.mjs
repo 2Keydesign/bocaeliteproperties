@@ -22,7 +22,7 @@ export const BACKDROP = `  <div class="ocean-bg" aria-hidden="true"></div>
 /** @param {string} active - which top-level nav item to mark current */
 export const nav = (active = '') => `  <div class="topnav-dock topnav-dock--inline">
     <header class="topnav">
-      <a href="/" class="topnav__logo">VESPER</a>
+      <a href="/" class="topnav__logo">BOCA ELITE PROPERTIES</a>
       <ul class="topnav__links">
         <li><a href="/listings.html"${active === 'listings' ? ' aria-current="page"' : ''}>Homes</a></li>
         <li><a href="/neighborhoods.html"${active === 'areas' ? ' aria-current="page"' : ''}>Areas</a></li>
@@ -51,7 +51,7 @@ export const nav = (active = '') => `  <div class="topnav-dock topnav-dock--inli
 export const FOOTER = `  <footer class="site-footer section--night">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <p class="site-footer__logo">VESPER</p>
+        <p class="site-footer__logo">BOCA ELITE PROPERTIES</p>
         <p class="site-footer__line">Florida homes, shown as they are.</p>
         <p class="site-footer__line site-footer__muted">Serving Southeast Florida.</p>
       </div>
@@ -63,7 +63,7 @@ export const FOOTER = `  <footer class="site-footer section--night">
       </nav>
       <nav class="site-footer__col" aria-label="Company">
         <p class="site-footer__head">Company</p>
-        <a href="/about.html">About VESPER</a>
+        <a href="/about.html">About BOCA ELITE PROPERTIES</a>
         <a href="/contact.html">Contact</a>
         <a href="/legal.html">Privacy &amp; terms</a>
       </nav>
@@ -79,7 +79,7 @@ export const FOOTER = `  <footer class="site-footer section--night">
         <span class="fair-housing__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/><path d="M2 22h20"/></svg>
         </span>
-        <span><strong>Equal Housing Opportunity.</strong> VESPER supports the Fair Housing Act and the
+        <span><strong>Equal Housing Opportunity.</strong> BOCA ELITE PROPERTIES supports the Fair Housing Act and the
         Equal Opportunity Act. We do not discriminate on the basis of race, colour, religion, sex,
         handicap, familial status or national origin.</span>
       </p>
@@ -90,7 +90,7 @@ export const FOOTER = `  <footer class="site-footer section--night">
         Nothing on this site is an offer to sell where prior registration is required.
         Brokerage name and licence number: see <a href="/contact.html">contact</a>.
       </p>
-      <p class="site-footer__fine">© <span data-year>2026</span> VESPER. All rights reserved.</p>
+      <p class="site-footer__fine">© <span data-year>2026</span> BOCA ELITE PROPERTIES. All rights reserved.</p>
     </div>
   </footer>`;
 

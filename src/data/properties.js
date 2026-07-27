@@ -1,7 +1,7 @@
 import { ROSS_HOUSE_PHOTOS } from '../js/gallery-data.js';
 
 /**
- * VESPER — single source of truth for every listing on the site.
+ * BOCA ELITE PROPERTIES — single source of truth for every listing on the site.
  *
  * RULES FOR THIS FILE (do not break these):
  * 1. Never invent a number. price / beds / baths / sqft / yearBuilt stay `null`
@@ -77,7 +77,7 @@ export const PROPERTIES = [
     type: 'single-family',
     tagline: 'Details released when photography is complete.',
     summary:
-      'The second of three homes VESPER is bringing to market. Full photography and ' +
+      'The second of three homes BOCA ELITE PROPERTIES is bringing to market. Full photography and ' +
       'specifications will be published here before release.',
     region: 'Southeast Florida',
     neighborhood: null,
@@ -102,7 +102,7 @@ export const PROPERTIES = [
     type: 'single-family',
     tagline: 'Details released when photography is complete.',
     summary:
-      'The third of three homes VESPER is bringing to market. Full photography and ' +
+      'The third of three homes BOCA ELITE PROPERTIES is bringing to market. Full photography and ' +
       'specifications will be published here before release.',
     region: 'Southeast Florida',
     neighborhood: null,

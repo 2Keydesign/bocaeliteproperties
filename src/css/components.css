@@ -45,8 +45,10 @@
 .topnav__logo {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.25rem;
+  /* Wordmark is three words — scale it down rather than let it wrap or push the nav links. */
+  font-size: clamp(0.72rem, 1.6vw, 1.25rem);
   letter-spacing: var(--track-label);
+  white-space: nowrap;
   color: var(--text-1);
   text-shadow: 0 1px 3px rgb(255 255 255 / 0.5);
 }

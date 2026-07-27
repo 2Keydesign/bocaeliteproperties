@@ -8,7 +8,7 @@
  * here rather than invented values so nothing false can ship by accident.
  */
 export const SITE = {
-  brand: 'VESPER',
+  brand: 'BOCA ELITE PROPERTIES',
   tagline: 'Florida homes, shown as they are',
   // Production domain — used for canonical URLs, sitemap and OG tags.
   url: 'https://bocaeliteproperties.com',
