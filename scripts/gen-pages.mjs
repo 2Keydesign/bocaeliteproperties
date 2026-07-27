@@ -278,6 +278,12 @@ const contact = shell({
             Tell us which home you are interested in and roughly when suits. We will confirm availability,
             send the exact address, and include the written specification and disclosures in advance.
           </p>
+          <figure class="contact__media reveal-line">
+            <img src="/assets/images/location/florida-coastal.webp"
+                 alt="Aerial view of a Southeast Florida coastal waterway at sunset, lined with waterfront homes and moored boats."
+                 loading="lazy" decoding="async" width="2400" height="1340" />
+            <figcaption>Southeast Florida — illustrative, not a listed property</figcaption>
+          </figure>
           <dl class="contact__details">
             <div><dt>Brokerage</dt><dd>${esc(SITE.legalName)}</dd></div>
             <div><dt>Licence</dt><dd>${esc(SITE.licenceNumber)}</dd></div>
