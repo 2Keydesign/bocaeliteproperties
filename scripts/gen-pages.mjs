@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { HEAD_COMMON, BACKDROP, nav, FOOTER } from './partials.mjs';
 import { SITE } from '../src/data/site.js';
 import { NEIGHBOURHOODS } from '../src/data/neighborhoods.js';
-import { PROPERTY_TYPES } from '../src/data/properties.js';
+import { PROPERTY_TYPES, PROPERTIES, STATUSES } from '../src/data/properties.js';
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -104,6 +104,66 @@ ${PROPERTY_TYPES.map((t) => `            <option value="${t.key}">${esc(t.label)
       <p class="listings__note">
         Prices and specifications are released on request for homes at this level. Ask and we will send
         the full written specification, survey and disclosures for any home listed here.
+      </p>
+    </section>`,
+});
+
+// ---------------------------------------------------------------- projects --
+// The pipeline view: homes secured but not yet published. Derived from the same
+// PROPERTIES source as /listings.html rather than a second list, so a project
+// moves off this page the moment its status changes — no manual sync, and no
+// chance of the two pages disagreeing about what is coming.
+const pipeline = PROPERTIES.filter((p) => p.status === 'coming-soon');
+
+const projectCard = (p) => {
+  const status = STATUSES[p.status];
+  const href = `/property-${p.id}.html`;
+  const media = p.cardImage || p.heroImage;
+
+  return `      <article class="listing-card glass-card reveal-line">
+        <a class="listing-card__media" href="${href}" aria-label="${esc(p.name)}">
+          ${
+            media
+              ? `<img src="${media}" alt="${esc(p.name)}" loading="lazy" decoding="async" />`
+              : `<span class="listing-card__placeholder">Photography in progress</span>`
+          }
+          <span class="status-chip status-chip--${status.tone}">${esc(status.label)}</span>
+        </a>
+        <div class="listing-card__body">
+          <h2 class="listing-card__title"><a href="${href}">${esc(p.name)}</a></h2>
+          <p class="listing-card__loc">${esc(p.region)}${p.neighborhood ? ` · ${esc(p.neighborhood)}` : ''}</p>
+          <p class="listing-card__specs listing-card__specs--muted">${esc(p.tagline)}</p>
+          <p class="listing-card__type">${esc(p.addressPublic)}</p>
+          <a class="listing-card__link" href="${href}">Register interest →</a>
+        </div>
+      </article>`;
+};
+
+const projects = shell({
+  file: 'projects.html',
+  title: `Projects in progress | ${SITE.brand}`,
+  desc:
+    'Homes we have secured but not yet published — each one is added to the portfolio once it has been photographed in full.',
+  active: 'projects',
+  body: `${pageHead(
+    'The Pipeline',
+    'Projects in progress',
+    'Homes we have taken on but not yet published. Nothing goes into the portfolio until it has been photographed room by room, so until then there is little here beyond a name — deliberately. Register interest and we will send the full set the day it is ready.'
+  )}
+
+    <section class="section listings">
+${
+  pipeline.length
+    ? `      <div class="listings__grid">
+${pipeline.map(projectCard).join('\n')}
+      </div>`
+    : `      <p class="listings-empty">Nothing in the pipeline right now — every home we represent is published on <a href="/listings.html">the portfolio page</a>.</p>`
+}
+
+      <p class="listings__note">
+        A project listed here is not yet on the market and no specification has been confirmed. Dates,
+        prices and figures are released in writing once they are confirmed — we do not publish estimates
+        in the meantime. Registering interest places you under no obligation.
       </p>
     </section>`,
 });
@@ -353,6 +413,7 @@ const notFound = shell({
 
 const files = {
   'listings.html': listings,
+  'projects.html': projects,
   'neighborhoods.html': areas,
   'about.html': about,
   'contact.html': contact,

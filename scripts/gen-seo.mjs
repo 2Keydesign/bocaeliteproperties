@@ -8,6 +8,7 @@ mkdirSync('public', { recursive: true });
 const staticPages = [
   ['', '1.0', 'weekly'],
   ['listings.html', '0.9', 'weekly'],
+  ['projects.html', '0.7', 'weekly'],
   ['neighborhoods.html', '0.6', 'monthly'],
   ['about.html', '0.5', 'yearly'],
   ['contact.html', '0.5', 'yearly'],

@@ -25,6 +25,7 @@ export const nav = (active = '') => `  <div class="topnav-dock topnav-dock--inli
       <a href="/" class="topnav__logo">BOCA ELITE PROPERTIES</a>
       <ul class="topnav__links">
         <li><a href="/listings.html"${active === 'listings' ? ' aria-current="page"' : ''}>Homes</a></li>
+        <li><a href="/projects.html"${active === 'projects' ? ' aria-current="page"' : ''}>Projects</a></li>
         <li><a href="/neighborhoods.html"${active === 'areas' ? ' aria-current="page"' : ''}>Areas</a></li>
         <li><a href="/about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a></li>
         <li><a href="/contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>Contact</a></li>
@@ -41,6 +42,7 @@ export const nav = (active = '') => `  <div class="topnav-dock topnav-dock--inli
   <div class="menu-overlay" id="menu-overlay">
     <ul class="menu-overlay__list">
       <li><a href="/listings.html" data-menu-link>Homes</a></li>
+      <li><a href="/projects.html" data-menu-link>Projects</a></li>
       <li><a href="/neighborhoods.html" data-menu-link>Areas</a></li>
       <li><a href="/about.html" data-menu-link>About</a></li>
       <li><a href="/contact.html" data-menu-link>Contact</a></li>
@@ -59,6 +61,7 @@ export const FOOTER = `  <footer class="site-footer section--night">
         <p class="site-footer__head">Properties</p>
         <a href="/listings.html">All homes</a>
         <a href="/property-meridian-house.html">The Meridian House</a>
+        <a href="/projects.html">Projects in progress</a>
         <a href="/neighborhoods.html">Area guides</a>
       </nav>
       <nav class="site-footer__col" aria-label="Company">
