@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.gitignore
+*.log
+.DS_Store
+# generated at build time by scripts/gen-*.mjs
+property-*.html
+listings.html
+neighborhoods.html
+about.html
+contact.html
+legal.html
+404.html
+public/sitemap.xml
+public/robots.txt

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add('js-ready')</script>
+  <title>VESPER — Florida Homes, Shown As They Are</title>
+  <meta name="description" content="VESPER represents a small number of Florida homes — shown in full daylight, real rooms, real address on request." />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0,0&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/tokens.css" />
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+  <link rel="stylesheet" href="/src/css/sections.css" />
+  <link rel="stylesheet" href="/src/css/pages.css" />
+  <link rel="canonical" href="https://bocaelitproperties.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VESPER — Florida Homes, Shown As They Are" />
+  <meta property="og:description" content="VESPER represents a small number of Southeast Florida homes — every room photographed in daylight, full specification on request." />
+  <meta property="og:url" content="https://bocaelitproperties.com/" />
+  <meta property="og:image" content="https://bocaelitproperties.com/assets/images/ross-house/hero-dusk-exterior.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "VESPER",
+    "url": "https://bocaelitproperties.com/",
+    "areaServed": { "@type": "State", "name": "Florida" },
+    "description": "VESPER represents a small number of Southeast Florida homes, shown in full daylight with complete photo tours."
+  }
+  </script>
+</head>
+<body>
+
+  <div class="ocean-bg" aria-hidden="true"></div>
+  <div class="ocean-sparkle" aria-hidden="true"></div>
+
+  <!-- Persistent nav -->
+  <div class="topnav-dock">
+    <header class="topnav">
+      <a href="/" class="topnav__logo">VESPER</a>
+      <ul class="topnav__links">
+        <li><a href="/listings.html">Homes</a></li>
+        <li><a href="/neighborhoods.html">Areas</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="topnav__right">
+        <a href="/contact.html" class="btn btn--sm magnetic">Request a Viewing</a>
+        <button class="topnav__menu-btn magnetic" id="menu-toggle" aria-expanded="false" aria-controls="menu-overlay">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <div class="menu-overlay" id="menu-overlay">
+    <ul class="menu-overlay__list">
+      <li><a href="/listings.html" data-menu-link>Homes</a></li>
+      <li><a href="/neighborhoods.html" data-menu-link>Areas</a></li>
+      <li><a href="/about.html" data-menu-link>About</a></li>
+      <li><a href="/contact.html" data-menu-link>Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn menu-overlay__cta magnetic" data-menu-link>Request a Viewing</a>
+  </div>
+
+  <!-- Glass quick-nav — thin, symbol-only, reachable at any scroll position -->
+  <nav class="side-nav" id="side-nav" aria-label="Section navigator">
+    <a href="#hero" class="side-nav__item" data-side-link aria-label="Top">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      <span class="side-nav__tip">Top</span>
+    </a>
+    <a href="#featured" class="side-nav__item" data-side-link aria-label="The Home">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+      <span class="side-nav__tip">The Home</span>
+    </a>
+    <a href="#full-gallery" class="side-nav__item" data-side-link aria-label="Gallery">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="side-nav__tip">Gallery</span>
+    </a>
+    <a href="#location" class="side-nav__item" data-side-link aria-label="Location">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+      <span class="side-nav__tip">Location</span>
+    </a>
+    <a href="#portfolio" class="side-nav__item" data-side-link aria-label="Portfolio">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M7 12H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-3"/><path d="M11 7h2M11 11h2M11 15h2"/></svg>
+      <span class="side-nav__tip">Portfolio</span>
+    </a>
+    <a href="#process" class="side-nav__item" data-side-link aria-label="Process">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>
+      <span class="side-nav__tip">Process</span>
+    </a>
+    <a href="#contact" class="side-nav__item" data-side-link aria-label="Contact">
+      <svg class="side-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span class="side-nav__tip">Contact</span>
+    </a>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero__media">
+        <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="The Meridian House exterior at dusk" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero__scrim"></div>
+      <div class="hero__content section">
+        <p class="eyebrow reveal-line">Southeast Florida</p>
+        <h1 class="hero__headline reveal-line">The Meridian House</h1>
+        <p class="hero__deck reveal-line">A glass-walled contemporary home built for Florida light — open-plan living, marble interiors, and a backyard made for the whole year.</p>
+        <div class="hero__actions reveal-line">
+          <a href="#featured" class="btn magnetic">View the Home</a>
+          <a href="#contact" class="btn btn--outline btn--on-photo magnetic">Request a Viewing</a>
+        </div>
+      </div>
+      <svg class="wave-divider" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="wave-divider__fill" d="M0,32 C180,60 360,4 540,20 C720,36 900,60 1080,40 C1260,20 1350,8 1440,24 L1440,60 L0,60 Z"></path>
+        <path class="wave-divider__foam" d="M0,32 C180,60 360,4 540,20 C720,36 900,60 1080,40 C1260,20 1350,8 1440,24" fill="none"></path>
+      </svg>
+    </section>
+
+    <!-- INTRO -->
+    <section class="section intro section--blobs">
+      <div class="intro__row">
+        <p class="eyebrow reveal-line">Positioning</p>
+        <p class="h2 reveal-line">A small number of Florida homes, shown as they actually are.</p>
+        <p class="deck reveal-line">No renderings, no stock photography — every room on this page is the real house, photographed in daylight. VESPER represents a short list of properties at a time, each one shown in full before you ever schedule a viewing.</p>
+      </div>
+    </section>
+
+    <!-- FEATURED — cinematic real-photo tour -->
+    <section id="featured" class="section featured">
+      <div class="featured__scrub" id="featured-scrub">
+        <div class="featured__pin">
+          <div class="featured__layer" data-layer="0">
+            <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="Exterior at dusk" decoding="async" />
+          </div>
+          <div class="featured__intro-overlay" id="featured-intro-overlay">
+            <p class="eyebrow reveal-line">Featured Property</p>
+            <h2 class="h2 reveal-line">The Meridian House</h2>
+            <p class="deck reveal-line">A two-story contemporary home with a private pool, open living spaces, and floor-to-ceiling glass throughout.</p>
+          </div>
+          <div class="featured__layer" data-layer="1">
+            <img src="/assets/images/ross-house/living-room-main.webp" alt="Open living room with pool view" decoding="async" />
+          </div>
+          <div class="featured__layer" data-layer="2">
+            <img src="/assets/images/ross-house/kitchen-main.webp" alt="Kitchen with marble island" decoding="async" />
+          </div>
+          <div class="featured__layer" data-layer="3">
+            <img src="/assets/images/ross-house/primary-bedroom.webp" alt="Primary bedroom with glass wall" decoding="async" />
+          </div>
+          <div class="featured__layer" data-layer="4">
+            <img src="/assets/images/ross-house/pool-backyard.webp" alt="Pool and backyard in daylight" decoding="async" />
+          </div>
+          <div class="featured__scrim"></div>
+          <p class="featured__caption"><span class="featured__caption-num" id="featured-num">01</span><span class="featured__caption-text" id="featured-text">Arrival, dusk</span></p>
+        </div>
+      </div>
+      <div class="featured__specs">
+        <div><span class="label">Living</span><span class="value">Open-plan, glass to the pool</span></div>
+        <div><span class="label">Kitchen</span><span class="value">Marble waterfall island</span></div>
+        <div><span class="label">Outdoor</span><span class="value">Pool, patio &amp; summer kitchen</span></div>
+        <div><span class="label">Full specs</span><span class="value">Shared on request</span></div>
+      </div>
+    </section>
+
+    <!-- FULL GALLERY -->
+    <section id="full-gallery" class="section full-gallery section--blobs">
+      <div class="full-gallery__head">
+        <p class="eyebrow reveal-line">Complete Photo Tour</p>
+        <h2 class="h2 reveal-line">Every room, top to bottom</h2>
+        <p class="deck reveal-line">Nothing held back — the full walkthrough, 59 photographs.</p>
+      </div>
+      <div class="full-gallery__filters reveal-line" id="gallery-filters"></div>
+      <div class="full-gallery__grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location" class="section">
+      <div class="location-wrap">
+        <div class="location-text">
+          <p class="eyebrow reveal-line">Location</p>
+          <h2 class="h2 reveal-line">Southeast Florida</h2>
+          <p class="deck reveal-line">Positioned within easy reach of the coast, dining, and the airport. Exact address is shared once a private viewing is scheduled.</p>
+        </div>
+        <div class="location reveal-line" id="location-anim">
+          <div class="location__stage">
+            <div class="location__stage-el" id="stage-globe">
+              <img src="/assets/images/location/earth-space.webp" alt="Earth from space, North America and Florida visible" loading="lazy" decoding="async" />
+            </div>
+            <div class="location__stage-el" id="stage-map">
+              <img src="/assets/images/location/florida-coastal.webp" alt="Aerial view of a Southeast Florida coastal waterway at golden hour" loading="lazy" decoding="async" />
+              <span class="location__pin" style="top:58%;left:34%;"></span>
+            </div>
+          </div>
+          <div class="location__label glass-card">
+            <p class="eyebrow">Southeast Florida Coast</p>
+            <h3>The Meridian House</h3>
+            <p>Exact address shared upon request</p>
+          </div>
+        </div>
+        <p class="location-note reveal-line">Approximate region shown. Precise coordinates provided directly to qualified buyers.</p>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section section--alt section--blobs">
+      <div class="portfolio-head">
+        <p class="eyebrow reveal-line">Portfolio</p>
+        <h2 class="h2 reveal-line">Currently representing</h2>
+        <p class="deck reveal-line">A short, deliberately small list. More homes are added as they're ready to show.</p>
+      </div>
+      <div class="portfolio__grid">
+        <article class="property-card reveal-line">
+          <a href="/property-meridian-house.html" class="link-wrap">
+            <div class="property-card__media">
+              <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="The Meridian House" loading="lazy" decoding="async" />
+              <span class="property-card__tag">Available Now</span>
+            </div>
+          </a>
+          <div class="property-card__body">
+            <h3>The Meridian House</h3>
+            <p class="property-card__loc">Southeast Florida</p>
+            <div class="property-card__specs">
+              <span>Private pool</span><span>Open-plan living</span>
+            </div>
+            <a href="/property-meridian-house.html" class="property-card__link">View Property →</a>
+          </div>
+        </article>
+        <article class="property-card property-card--soon reveal-line">
+          <div class="property-card__media"></div>
+          <div class="property-card__body">
+            <h3>Second Project</h3>
+            <p class="property-card__loc">Details coming soon</p>
+            <a href="/property-second-project.html" class="property-card__link">Register interest →</a>
+          </div>
+        </article>
+        <article class="property-card property-card--soon reveal-line">
+          <div class="property-card__media"></div>
+          <div class="property-card__body">
+            <h3>Third Project</h3>
+            <p class="property-card__loc">Details coming soon</p>
+            <a href="/property-third-project.html" class="property-card__link">Register interest →</a>
+          </div>
+        </article>
+      </div>
+      <p class="portfolio__all"><a href="/listings.html" class="btn btn--outline magnetic">Browse all homes</a></p>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section process section--blobs">
+      <div class="process-head">
+        <p class="eyebrow reveal-line">From Appointment to Key</p>
+        <h2 class="h2 reveal-line">A straightforward process</h2>
+      </div>
+      <ol class="process__timeline">
+        <li class="process__step" data-step="1">
+          <span class="process__num">01</span>
+          <div><h3>Private Viewing</h3><p>A single accompanied showing, scheduled around your availability.</p></div>
+        </li>
+        <li class="process__step" data-step="2">
+          <span class="process__num">02</span>
+          <div><h3>Offer &amp; Negotiation</h3><p>Direct terms between principals. Financing and title run in parallel, not in sequence.</p></div>
+        </li>
+        <li class="process__step" data-step="3">
+          <span class="process__num">03</span>
+          <div><h3>Closing</h3><p>Escrow, inspection and closing coordinated end to end.</p></div>
+        </li>
+        <li class="process__step" data-step="4">
+          <span class="process__num">04</span>
+          <div><h3>Move-In Support</h3><p>Utilities and handover coordinated before you arrive.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- WHY / STATS (dark) -->
+    <section class="section section--night why section--blobs">
+      <p class="eyebrow reveal-line">Why Florida, Right Now</p>
+      <h2 class="h2 reveal-line">A market backed by real numbers</h2>
+      <p class="why__body reveal-line">South Florida's high-end market had its strongest year since 2021. VESPER exists to represent a handful of these homes properly — real photography, real specifics, no filler.</p>
+      <div class="why__stats">
+        <div class="stat reveal-line"><span class="stat__num" data-count-to="361">0</span><span class="stat__label">sales above $10M in South Florida, 2025 — the highest since 2021</span></div>
+        <div class="stat reveal-line"><span class="stat__num" data-count-to="3" data-suffix="%">0%</span><span class="stat__label">forecast annual price growth through 2027</span></div>
+        <div class="stat reveal-line"><span class="stat__num" data-count-to="2" data-suffix="nd">0</span><span class="stat__label">largest concentration of millionaires of any U.S. region</span></div>
+      </div>
+    </section>
+
+    <!-- CONTACT (dark) -->
+    <section id="contact" class="section section--night contact section--blobs">
+      <div class="contact__grid">
+        <div class="contact__content">
+          <p class="eyebrow reveal-line">Get in Touch</p>
+          <h2 class="h2 reveal-line">Request a private viewing</h2>
+          <p class="deck deck--on-dark reveal-line">Tell us which property you're interested in — a VESPER associate will follow up within one business day with availability and, if appropriate, the exact address.</p>
+        </div>
+        <div>
+          <form class="contact__form" id="contact-form" novalidate>
+            <div class="field">
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder=" " />
+              <label for="name">Full name</label>
+            </div>
+            <div class="field">
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder=" " />
+              <label for="email">Email</label>
+            </div>
+            <div class="field">
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder=" " />
+              <label for="phone">Phone (optional)</label>
+            </div>
+            <div class="field">
+              <select id="property" name="property">
+                <option value="">Property of interest</option>
+                <option>The Meridian House</option>
+                <option>Other / not sure yet</option>
+              </select>
+            </div>
+            <div class="field field--textarea">
+              <textarea id="message" name="message" rows="3" placeholder=" "></textarea>
+              <label for="message">Message (optional)</label>
+            </div>
+            <button type="submit" class="btn magnetic">Request Viewing</button>
+          </form>
+          <div class="contact__success" id="contact-success" hidden>
+            <p>Request received. A VESPER associate will follow up within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer section--night">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">VESPER</p>
+        <p class="site-footer__line">Florida homes, shown as they are.</p>
+        <p class="site-footer__line site-footer__muted">Serving Southeast Florida.</p>
+      </div>
+      <nav class="site-footer__col" aria-label="Properties">
+        <p class="site-footer__head">Properties</p>
+        <a href="/listings.html">All homes</a>
+        <a href="/property-meridian-house.html">The Meridian House</a>
+        <a href="/neighborhoods.html">Area guides</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Company">
+        <p class="site-footer__head">Company</p>
+        <a href="/about.html">About VESPER</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/legal.html">Privacy &amp; terms</a>
+      </nav>
+      <div class="site-footer__col">
+        <p class="site-footer__head">Enquiries</p>
+        <p class="site-footer__line site-footer__muted">Brokerage details and direct contact are listed on the contact page.</p>
+        <a href="/contact.html">Get in touch →</a>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p class="fair-housing">
+        <span class="fair-housing__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/><path d="M2 22h20"/></svg>
+        </span>
+        <span><strong>Equal Housing Opportunity.</strong> VESPER supports the Fair Housing Act and the
+        Equal Opportunity Act. We do not discriminate on the basis of race, colour, religion, sex,
+        handicap, familial status or national origin.</span>
+      </p>
+      <p class="site-footer__fine">
+        All property information is provided for general reference, is subject to change, and should be
+        independently verified. Photographs show the actual property as listed; decorative background
+        and area imagery on this site is illustrative and does not depict any listed property.
+        Nothing on this site is an offer to sell where prior registration is required.
+        Brokerage name and licence number: see <a href="/contact.html">contact</a>.
+      </p>
+      <p class="site-footer__fine">© <span data-year>2026</span> VESPER. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightbox-img" src="" alt="" decoding="async" />
+      <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

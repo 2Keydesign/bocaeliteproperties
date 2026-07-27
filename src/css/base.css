@@ -1,0 +1,195 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg-solid);
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Mega sitewide backdrop — soft blurred Miami sea + greenery, sits behind every section.
+   Sections use semi-transparent surfaces (--bg/--bg-alt/--bg-night) so it reads through everywhere. */
+/* Katman sırası kasıtlı olarak POZİTİF (negatif z-index değil): negatif z-index
+   burada hero fotoğrafının altında kalmıyordu. bg=0 < sparkle=1 < main=2 < nav=100. */
+.ocean-bg {
+  position: fixed;
+  inset: -24px;
+  z-index: 0;
+  background: url('/assets/images/background/miami-ocean-bg.webp') center center / cover no-repeat;
+  filter: blur(26px) saturate(125%) brightness(1.1);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+/* Deniz pırıltısı — suyun üstünde kayan ışık huzmeleri + parlayan noktalar.
+   Arkaplanın üstünde, içeriğin altında duruyor. */
+.ocean-sparkle {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Tüm sayfa içeriği pırıltı katmanının üstünde */
+#main {
+  position: relative;
+  z-index: 2;
+}
+.ocean-sparkle::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 18% 24%, rgb(255 255 255 / 0.5) 0, transparent 1.6px),
+    radial-gradient(circle at 62% 12%, rgb(255 255 255 / 0.42) 0, transparent 1.4px),
+    radial-gradient(circle at 34% 68%, rgb(190 250 252 / 0.5) 0, transparent 1.8px),
+    radial-gradient(circle at 82% 52%, rgb(255 255 255 / 0.4) 0, transparent 1.5px),
+    radial-gradient(circle at 8% 82%, rgb(190 250 252 / 0.45) 0, transparent 1.5px),
+    radial-gradient(circle at 92% 88%, rgb(255 255 255 / 0.38) 0, transparent 1.4px);
+  background-size: 260px 260px, 340px 340px, 300px 300px, 400px 400px, 220px 220px, 360px 360px;
+  animation: sparkle-drift 26s ease-in-out infinite alternate;
+}
+/* Yumuşak ışık huzmesi — camın üstünden geçen deniz parıltısı */
+.ocean-sparkle::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    102deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.14) 47%,
+    rgb(190 250 252 / 0.2) 51%,
+    rgb(255 255 255 / 0.12) 55%,
+    transparent 64%
+  );
+  animation: sparkle-sweep 18s linear infinite;
+}
+@keyframes sparkle-drift {
+  from { transform: translate3d(0, 0, 0); opacity: 0.75; }
+  to { transform: translate3d(-26px, -18px, 0); opacity: 1; }
+}
+@keyframes sparkle-sweep {
+  from { transform: translate3d(-42%, 0, 0); }
+  to { transform: translate3d(42%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ocean-sparkle::before, .ocean-sparkle::after { animation: none; }
+}
+
+img, video { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 300; margin: 0; }
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--sp-3);
+}
+
+.h2 {
+  font-size: var(--h2-size);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: var(--track-tight);
+  margin: 0 0 var(--sp-5);
+  max-width: 20ch;
+  color: var(--text-1);
+}
+
+.deck {
+  font-size: var(--deck-size);
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 52ch;
+  margin: 0;
+}
+
+.label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--track-label-micro);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.value {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--text-1);
+  margin-top: var(--sp-1);
+}
+
+.section {
+  position: relative;
+  padding: var(--section-pad) var(--gutter);
+}
+
+.section--alt { background: var(--bg-alt); }
+.section--night { background: var(--bg-night); color: var(--text-1-on-dark); }
+.section--night .eyebrow { color: var(--accent-gold); }
+.section--night .h2 { color: var(--text-1-on-dark); }
+.section--night .deck { color: var(--text-2-on-dark); }
+
+/* Blurred color blobs behind glass surfaces — makes the frost actually read as glass */
+.section--blobs {
+  overflow: hidden;
+}
+.section--blobs::before,
+.section--blobs::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: 0;
+  pointer-events: none;
+}
+.section--blobs::before {
+  width: 46vw; height: 46vw; max-width: 620px; max-height: 620px;
+  top: -12%; left: -10%;
+  background: radial-gradient(circle, rgb(17 168 154 / 0.22), transparent 70%);
+}
+.section--blobs::after {
+  width: 38vw; height: 38vw; max-width: 520px; max-height: 520px;
+  bottom: -14%; right: -8%;
+  background: radial-gradient(circle, rgb(120 226 231 / 0.28), transparent 70%);
+}
+.section--blobs > * { position: relative; z-index: 1; }
+
+/* JS-driven reveal primitives */
+.reveal-line { opacity: 1; }
+html.js-ready .reveal-line { opacity: 0; }
+
+.split-line { display: block; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .reveal-line { opacity: 1 !important; transform: none !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(var(--marine) / 0.2);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgb(var(--ink) / 0.15); border-radius: var(--radius-pill); }

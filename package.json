@@ -1,0 +1,19 @@
+{
+  "name": "florida-luxury-realestate",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen-property-pages.mjs && node scripts/gen-pages.mjs && node scripts/gen-seo.mjs",
+    "dev": "npm run gen && vite",
+    "build": "npm run gen && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.19"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
