@@ -6,7 +6,7 @@
 import { writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { PROPERTIES, STATUSES, fmtPrice, fmtSpec } from '../src/data/properties.js';
 import { SITE, pendingSiteFields } from '../src/data/site.js';
-import { HEAD_COMMON, BACKDROP, nav, FOOTER } from './partials.mjs';
+import { HEAD_COMMON, BACKDROP, nav, FOOTER, CHAT_WIDGET } from './partials.mjs';
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -300,6 +300,7 @@ ${FOOTER}
   </div>
 
   <script type="module" src="/src/property.js"></script>
+${CHAT_WIDGET}
 </body>
 </html>
 `;

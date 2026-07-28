@@ -98,3 +98,30 @@ export const FOOTER = `  <footer class="site-footer section--night">
   </footer>`;
 
 export const SIDE_NAV_HOME = ''; // side nav is home-page only
+
+/**
+ * BOCA ELITE PROPERTIES chat assistant — the same brain that answers the phone,
+ * embedded here as text. Rendered on every page immediately before `</body>`.
+ *
+ * SINGLE SOURCE: defined once here and pulled into gen-pages.mjs and
+ * gen-property-pages.mjs. `index.html` is hand-written and carries its own copy —
+ * if the token or origin ever changes, BOTH must change. There is no third place.
+ *
+ * The `data-tenant-token` is a SIGNED IDENTITY token, not a secret: the server
+ * resolves the business from its HMAC signature, never from anything the page
+ * claims. It is safe in public HTML — that is what it was designed for. It grants
+ * no read or write access to anything beyond starting a chat with this business.
+ *
+ * `data-accent` matches --marine (#065C6E), the site's own CTA colour, so the
+ * assistant looks like part of BOCA ELITE PROPERTIES rather than a bolted-on
+ * third-party tool.
+ *
+ * The script is `async` and self-contained: no framework, no external requests,
+ * styles isolated in a Shadow DOM. If it fails to load, the page is unaffected.
+ */
+export const CHAT_WIDGET = `  <script src="https://vytvjjucamxe6o9wz3u504i8.84.46.255.141.sslip.io/widget/widget.js"
+          data-tenant-token="a8ab110d-6046-4ee4-a545-77b16702d96e.5bf4fa26c20823e2cec71b6f1b94020b312ba4683f20ec2d9d803bc5e6e9f777"
+          data-api-base="https://awowt8edbdlgl3eg0h849v2r.84.46.255.141.sslip.io"
+          data-accent="#065C6E"
+          data-label="Ask about this home"
+          async></script>`;

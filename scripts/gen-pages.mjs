@@ -3,7 +3,7 @@
  * footer and legal notices can never drift out of sync between pages.
  */
 import { writeFileSync } from 'node:fs';
-import { HEAD_COMMON, BACKDROP, nav, FOOTER } from './partials.mjs';
+import { HEAD_COMMON, BACKDROP, nav, FOOTER, CHAT_WIDGET } from './partials.mjs';
 import { SITE } from '../src/data/site.js';
 import { NEIGHBOURHOODS } from '../src/data/neighborhoods.js';
 import { PROPERTY_TYPES, PROPERTIES, STATUSES } from '../src/data/properties.js';
@@ -36,6 +36,7 @@ ${body}
 ${FOOTER}
 
   <script type="module" src="${entry}"></script>
+${CHAT_WIDGET}
 </body>
 </html>
 `;
