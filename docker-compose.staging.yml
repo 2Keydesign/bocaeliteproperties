@@ -9,13 +9,13 @@ services:
       PORT: "80"
       BOCA_DEPLOYMENT_SCOPE: staging
       BOCA_HEALTHCHECK_PATH: /api/ready
-      DATABASE_URL: postgresql://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_64_POSTGRES}@postgres:5432/boca_staging
+      DATABASE_URL: postgresql://${SERVICE_USER_PG2}:${SERVICE_PASSWORD_64_PG2}@postgres:5432/boca_staging
       DATABASE_POOL_MAX: "5"
       DATABASE_SSL: disable
       TRUST_PROXY: "1"
-      IP_HASH_SALT: ${SERVICE_HEX_64_IP_HASH}
-      STAGING_BASIC_AUTH_USER: ${SERVICE_USER_STAGING}
-      STAGING_BASIC_AUTH_PASSWORD: ${SERVICE_PASSWORD_64_STAGING}
+      IP_HASH_SALT: ${SERVICE_HEX_64_IPHASH2}
+      STAGING_BASIC_AUTH_USER: ${SERVICE_USER_STAGE2}
+      STAGING_BASIC_AUTH_PASSWORD: ${SERVICE_PASSWORD_64_STAGE2}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     depends_on:
@@ -35,8 +35,8 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: boca_staging
-      POSTGRES_USER: ${SERVICE_USER_POSTGRES}
-      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_POSTGRES}
+      POSTGRES_USER: ${SERVICE_USER_PG2}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_PG2}
     volumes:
       - boca_staging_postgres:/var/lib/postgresql/data
     healthcheck:

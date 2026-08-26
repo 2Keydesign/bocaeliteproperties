@@ -14,6 +14,10 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 
 const runtimeScope = String(process.env.BOCA_DEPLOYMENT_SCOPE || 'staging').toLowerCase();
+const ipHashSalt = process.env.IP_HASH_SALT?.trim() || '';
+if (runtimeScope !== 'local' && ipHashSalt.length < 32) {
+  throw new Error('Staging and production require an IP_HASH_SALT of at least 32 characters.');
+}
 let stagingAuthHash = null;
 if (runtimeScope === 'staging') {
   const username = process.env.STAGING_BASIC_AUTH_USER || '';
@@ -258,8 +262,9 @@ async function handleLead(req, res) {
 
   const id = randomUUID();
   const userAgent = clean(req.headers['user-agent'], 500);
-  const salt = process.env.IP_HASH_SALT?.trim();
-  const ipHash = salt ? createHash('sha256').update(`${salt}:${ip}`).digest('hex') : null;
+  const ipHash = ipHashSalt
+    ? createHash('sha256').update(`${ipHashSalt}:${ip}`).digest('hex')
+    : null;
 
   try {
     const db = await readyPool();

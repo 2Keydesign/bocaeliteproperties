@@ -26,11 +26,11 @@ test('Docker defaults to DB readiness and excludes local/private working data', 
 test('Coolify staging compose uses generated secrets and keeps Postgres private', async () => {
   const compose = await source('docker-compose.staging.yml');
   for (const variable of [
-    'SERVICE_USER_POSTGRES',
-    'SERVICE_PASSWORD_64_POSTGRES',
-    'SERVICE_HEX_64_IP_HASH',
-    'SERVICE_USER_STAGING',
-    'SERVICE_PASSWORD_64_STAGING',
+    'SERVICE_USER_PG2',
+    'SERVICE_PASSWORD_64_PG2',
+    'SERVICE_HEX_64_IPHASH2',
+    'SERVICE_USER_STAGE2',
+    'SERVICE_PASSWORD_64_STAGE2',
   ]) {
     assert.ok(compose.includes(`\${${variable}}`), `missing Coolify magic variable: ${variable}`);
   }

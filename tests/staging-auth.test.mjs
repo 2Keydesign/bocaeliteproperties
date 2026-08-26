@@ -16,6 +16,7 @@ before(async () => {
       DATABASE_URL: '',
       NODE_ENV: 'test',
       BOCA_DEPLOYMENT_SCOPE: 'staging',
+      IP_HASH_SALT: 'test-only-ip-hash-salt-at-least-32-characters',
       STAGING_BASIC_AUTH_USER: username,
       STAGING_BASIC_AUTH_PASSWORD: password,
     },
@@ -75,6 +76,7 @@ test('staging server fails startup when generated Basic Auth secrets are absent'
       PORT: String(port + 1),
       NODE_ENV: 'test',
       BOCA_DEPLOYMENT_SCOPE: 'staging',
+      IP_HASH_SALT: 'test-only-ip-hash-salt-at-least-32-characters',
       STAGING_BASIC_AUTH_USER: '',
       STAGING_BASIC_AUTH_PASSWORD: '',
     },
@@ -85,4 +87,25 @@ test('staging server fails startup when generated Basic Auth secrets are absent'
   const exitCode = await new Promise((resolve) => child.once('exit', resolve));
   assert.notEqual(exitCode, 0);
   assert.match(stderr, /Staging requires STAGING_BASIC_AUTH_USER/);
+});
+
+test('staging server fails startup when the IP hash salt is missing', async () => {
+  const child = spawn(process.execPath, ['server.mjs'], {
+    cwd: new URL('..', import.meta.url),
+    env: {
+      ...process.env,
+      PORT: String(port + 2),
+      NODE_ENV: 'test',
+      BOCA_DEPLOYMENT_SCOPE: 'staging',
+      IP_HASH_SALT: '',
+      STAGING_BASIC_AUTH_USER: username,
+      STAGING_BASIC_AUTH_PASSWORD: password,
+    },
+    stdio: ['ignore', 'ignore', 'pipe'],
+  });
+  let stderr = '';
+  child.stderr.on('data', (chunk) => { stderr += chunk; });
+  const exitCode = await new Promise((resolve) => child.once('exit', resolve));
+  assert.notEqual(exitCode, 0);
+  assert.match(stderr, /IP_HASH_SALT of at least 32 characters/);
 });
