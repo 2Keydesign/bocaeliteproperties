@@ -5,6 +5,24 @@ html {
   scroll-behavior: auto;
 }
 
+/* Same-origin MPA navigation: the closing Meridian frame becomes the property
+   experience poster. Browsers without cross-document transitions ignore this
+   block and receive the GSAP overlay fallback. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(meridian-hero) {
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-old(meridian-hero),
+::view-transition-new(meridian-hero) {
+  height: 100%;
+  object-fit: cover;
+}
+
 body {
   margin: 0;
   color: var(--text-1);
@@ -82,6 +100,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .ocean-sparkle::before, .ocean-sparkle::after { animation: none; }
+  ::view-transition-group(meridian-hero) { animation-duration: 1ms; }
 }
 
 img, video { max-width: 100%; display: block; }

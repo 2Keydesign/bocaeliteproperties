@@ -2,8 +2,10 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { PROPERTIES } from '../src/data/properties.js';
 import { SITE } from '../src/data/site.js';
+import { resolveDeploymentScope } from './deployment-policy.mjs';
 
 mkdirSync('public', { recursive: true });
+const deploymentScope = resolveDeploymentScope(process.env.BOCA_DEPLOYMENT_SCOPE);
 
 const staticPages = [
   ['', '1.0', 'weekly'],
@@ -42,16 +44,21 @@ ${urls
 </urlset>
 `;
 
-const robots = `User-agent: *
+const robots =
+  deploymentScope === 'production'
+    ? `User-agent: *
 Allow: /
 Disallow: /404.html
 
 Sitemap: ${SITE.url}/sitemap.xml
+`
+    : `User-agent: *
+Disallow: /
 `;
 
 writeFileSync('public/sitemap.xml', sitemap, 'utf8');
 writeFileSync('public/robots.txt', robots, 'utf8');
-console.log(`[gen-seo] sitemap: ${urls.length} urls`);
+console.log(`[gen-seo] ${deploymentScope} sitemap: ${urls.length} urls`);
 if (SITE.url.includes('example.com')) {
   console.warn('[gen-seo] ⚠ SITE.url is still a placeholder — sitemap/canonical URLs are not production-ready.');
 }

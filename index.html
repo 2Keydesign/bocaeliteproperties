@@ -20,7 +20,7 @@
   <meta property="og:title" content="BOCA ELITE PROPERTIES — Florida Homes, Shown As They Are" />
   <meta property="og:description" content="BOCA ELITE PROPERTIES represents a small number of Southeast Florida homes — every room photographed in daylight, full specification on request." />
   <meta property="og:url" content="https://bocaeliteproperties.com/" />
-  <meta property="og:image" content="https://bocaeliteproperties.com/assets/images/ross-house/hero-dusk-exterior.webp" />
+  <meta property="og:image" content="https://bocaeliteproperties.com/assets/images/meridian-house/hero-dusk-exterior.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -51,7 +51,7 @@
       </ul>
       <div class="topnav__right">
         <a href="/contact.html" class="btn btn--sm magnetic">Request a Viewing</a>
-        <button class="topnav__menu-btn magnetic" id="menu-toggle" aria-expanded="false" aria-controls="menu-overlay">
+        <button class="topnav__menu-btn magnetic" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="menu-overlay">
           <span></span><span></span>
         </button>
       </div>
@@ -106,7 +106,7 @@
     <!-- HERO -->
     <section id="hero" class="hero">
       <div class="hero__media">
-        <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="The Meridian House exterior at dusk" fetchpriority="high" decoding="async" />
+        <img src="/assets/images/meridian-house/hero-dusk-exterior.webp" alt="The Meridian House exterior at dusk" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero__scrim"></div>
       <div class="hero__content section">
@@ -129,7 +129,7 @@
       <div class="intro__row">
         <p class="eyebrow reveal-line">Positioning</p>
         <p class="h2 reveal-line">A small number of Florida homes, shown as they actually are.</p>
-        <p class="deck reveal-line">No renderings, no stock photography — every room on this page is the real house, photographed in daylight. BOCA ELITE PROPERTIES represents a short list of properties at a time, each one shown in full before you ever schedule a viewing.</p>
+        <p class="deck reveal-line">Every gallery image is the real house, photographed in daylight — no virtual staging or stock rooms. Any AI-assisted cinematic transition is clearly labeled and is never used as evidence of layout, condition or features.</p>
       </div>
     </section>
 
@@ -138,7 +138,7 @@
       <div class="featured__scrub" id="featured-scrub">
         <div class="featured__pin">
           <div class="featured__layer" data-layer="0">
-            <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="Exterior at dusk" decoding="async" />
+            <img src="/assets/images/meridian-house/hero-dusk-exterior.webp" alt="Exterior at dusk" decoding="async" />
           </div>
           <div class="featured__intro-overlay" id="featured-intro-overlay">
             <p class="eyebrow reveal-line">Featured Property</p>
@@ -146,19 +146,27 @@
             <p class="deck reveal-line">A two-story contemporary home with a private pool, open living spaces, and floor-to-ceiling glass throughout.</p>
           </div>
           <div class="featured__layer" data-layer="1">
-            <img src="/assets/images/ross-house/living-room-main.webp" alt="Open living room with pool view" decoding="async" />
+            <img src="/assets/images/meridian-house/living-room-main.webp" alt="Open living room with pool view" decoding="async" />
           </div>
           <div class="featured__layer" data-layer="2">
-            <img src="/assets/images/ross-house/kitchen-main.webp" alt="Kitchen with marble island" decoding="async" />
+            <img src="/assets/images/meridian-house/kitchen-main.webp" alt="Kitchen with marble island" decoding="async" />
           </div>
           <div class="featured__layer" data-layer="3">
-            <img src="/assets/images/ross-house/primary-bedroom.webp" alt="Primary bedroom with glass wall" decoding="async" />
+            <img src="/assets/images/meridian-house/primary-bedroom.webp" alt="Primary bedroom with glass wall" decoding="async" />
           </div>
           <div class="featured__layer" data-layer="4">
-            <img src="/assets/images/ross-house/pool-backyard.webp" alt="Pool and backyard in daylight" decoding="async" />
+            <img src="/assets/images/meridian-house/pool-backyard.webp" alt="Pool and backyard in daylight" decoding="async" />
+          </div>
+          <div class="featured__layer featured__layer--transition" data-layer="5">
+            <img src="/assets/images/meridian-house/hero-dusk-exterior.webp" alt="The Meridian House exterior at blue hour" decoding="async" />
           </div>
           <div class="featured__scrim"></div>
           <p class="featured__caption"><span class="featured__caption-num" id="featured-num">01</span><span class="featured__caption-text" id="featured-text">Arrival, dusk</span></p>
+          <div class="featured__enter" id="featured-enter">
+            <p class="eyebrow">The private presentation</p>
+            <p class="featured__enter-title">Continue inside The Meridian House</p>
+            <a href="/property-meridian-house.html" class="btn magnetic" data-meridian-enter>Enter Meridian House</a>
+          </div>
         </div>
       </div>
       <div class="featured__specs">
@@ -219,7 +227,7 @@
         <article class="property-card reveal-line">
           <a href="/property-meridian-house.html" class="link-wrap">
             <div class="property-card__media">
-              <img src="/assets/images/ross-house/hero-dusk-exterior.webp" alt="The Meridian House" loading="lazy" decoding="async" />
+              <img src="/assets/images/meridian-house/hero-dusk-exterior.webp" alt="The Meridian House" loading="lazy" decoding="async" />
               <span class="property-card__tag">Available Now</span>
             </div>
           </a>
@@ -305,7 +313,11 @@
           </figure>
         </div>
         <div>
-          <form class="contact__form" id="contact-form" novalidate>
+          <form class="contact__form" id="contact-form" action="/api/leads" method="post" novalidate>
+            <div class="contact__honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="field">
               <input type="text" id="name" name="name" required autocomplete="name" placeholder=" " />
               <label for="name">Full name</label>
@@ -319,19 +331,24 @@
               <label for="phone">Phone (optional)</label>
             </div>
             <div class="field">
-              <select id="property" name="property">
-                <option value="">Property of interest</option>
-                <option>The Meridian House</option>
-                <option>Other / not sure yet</option>
+              <select id="property" name="property_id">
+                <option value="general">Property of interest</option>
+                <option value="meridian-house">The Meridian House</option>
+                <option value="general">Other / not sure yet</option>
               </select>
             </div>
             <div class="field field--textarea">
               <textarea id="message" name="message" rows="3" placeholder=" "></textarea>
               <label for="message">Message (optional)</label>
             </div>
+            <label class="contact__consent">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree that BOCA ELITE PROPERTIES may use these details to respond to my enquiry.</span>
+            </label>
             <button type="submit" class="btn magnetic">Request Viewing</button>
+            <p class="contact__error" id="contact-error" role="alert" tabindex="-1" hidden></p>
           </form>
-          <div class="contact__success" id="contact-success" hidden>
+          <div class="contact__success" id="contact-success" role="status" tabindex="-1" hidden>
             <p>Request received. A BOCA ELITE PROPERTIES associate will follow up within one business day.</p>
           </div>
         </div>

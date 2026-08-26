@@ -243,7 +243,7 @@ const about = shell({
         </p>
         <h2>Our standards</h2>
         <ul class="standards">
-          <li><b>Real photography only.</b> Every photograph of a home we represent is that home, unedited beyond colour correction. We do not use renderings, virtual staging or AI imagery for any listed property.</li>
+          <li><b>Real-property evidence first.</b> Every gallery photograph is the actual home, with no virtual staging. Any AI-assisted cinematic interlude is labeled and is never used as evidence of layout, condition or features.</li>
           <li><b>No invented numbers.</b> If a figure is not confirmed in writing, we mark it “on request” rather than estimating it. You will never see a square footage on this site that we cannot evidence.</li>
           <li><b>The full set, not the highlights.</b> Complete photo tours, including the utility rooms.</li>
           <li><b>Addresses on request.</b> Exact addresses are released when a viewing is booked, to protect the privacy of people currently living in the home.</li>
@@ -295,7 +295,11 @@ const contact = shell({
           </dl>
         </div>
         <div>
-          <form class="contact__form" id="contact-form" novalidate>
+          <form class="contact__form" id="contact-form" action="/api/leads" method="post" novalidate>
+            <div class="contact__honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="field">
               <input type="text" id="name" name="name" required autocomplete="name" placeholder=" " />
               <label for="name">Full name</label>
@@ -309,21 +313,26 @@ const contact = shell({
               <label for="phone">Phone (optional)</label>
             </div>
             <div class="field">
-              <select id="property" name="property">
-                <option value="">Property of interest</option>
-                <option>The Meridian House</option>
-                <option>Second Project (coming soon)</option>
-                <option>Third Project (coming soon)</option>
-                <option>Other / not sure yet</option>
+              <select id="property" name="property_id">
+                <option value="general">Property of interest</option>
+                <option value="meridian-house">The Meridian House</option>
+                <option value="second-project">Second Project (coming soon)</option>
+                <option value="third-project">Third Project (coming soon)</option>
+                <option value="general">Other / not sure yet</option>
               </select>
             </div>
             <div class="field field--textarea">
               <textarea id="message" name="message" rows="3" placeholder=" "></textarea>
               <label for="message">Message (optional)</label>
             </div>
+            <label class="contact__consent">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree that BOCA ELITE PROPERTIES may use these details to respond to my enquiry.</span>
+            </label>
             <button type="submit" class="btn magnetic">Send request</button>
+            <p class="contact__error" id="contact-error" role="alert" tabindex="-1" hidden></p>
           </form>
-          <div class="contact__success" id="contact-success" hidden>
+          <div class="contact__success" id="contact-success" role="status" tabindex="-1" hidden>
             <p>Request received. A BOCA ELITE PROPERTIES associate will follow up within one business day.</p>
           </div>
           <p class="contact__privacy">
@@ -360,8 +369,10 @@ const legal = shell({
         </p>
 
         <h2 id="privacy">Privacy notice</h2>
-        <p><b>What we collect.</b> Only what you type into an enquiry form: your name, email, optional phone number, the property you named and your message.</p>
+        <p><b>What we collect.</b> An enquiry contains what you type: your name, email, optional phone number, the property you named, your message and consent. For security and rate limiting, the service may also retain a salted one-way network identifier and a limited browser user-agent string; it does not retain the raw network address in the lead record.</p>
         <p><b>Why.</b> To respond to your enquiry and arrange a viewing. We do not sell personal data, and we do not use it for unrelated marketing without asking you first.</p>
+        <p><b>Notifications.</b> Internal Telegram alerts contain only the lead ID, property, timestamp and contact initials. Email, phone and message content remain in the protected lead database.</p>
+        <p><b>Experience measurement.</b> The site defines first-party, non-identifying journey events such as starting a tour or a viewing request. No analytics endpoint is enabled unless it is separately configured.</p>
         <p><b>Saved homes.</b> If you save a home, the identifier is stored in your own browser's local storage. It never leaves your device and we cannot see it. Clearing your browser data removes it.</p>
         <p><b>Retention.</b> Enquiry correspondence is kept only as long as needed to serve you and to meet record-keeping obligations that apply to licensed brokerages.</p>
         <p><b>Your rights.</b> Ask us and we will tell you what we hold, correct it, or delete it.</p>

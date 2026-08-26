@@ -35,7 +35,7 @@ export function initFullGallery(photos) {
   grid.innerHTML = photos
     .map(
       (p, i) => `<button type="button" class="gallery-item" data-cat="${p.cat}" data-index="${i}" aria-label="Open photo: ${p.label}">
-      <img src="${p.src}" alt="${p.label}" loading="lazy" decoding="async" />
+      <img src="${p.src}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <span class="gallery-item__label">${p.label}</span>
     </button>`
     )

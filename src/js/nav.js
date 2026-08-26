@@ -7,10 +7,15 @@ export function initNav(lenis) {
   const navLinks = document.querySelectorAll('.topnav__links a, .topnav__right a[href^="#"]');
   let open = false;
 
+  function setMenuState(nextOpen) {
+    open = nextOpen;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    overlay.classList.toggle('is-open', open);
+  }
+
   function closeMenu() {
-    open = false;
-    menuBtn.setAttribute('aria-expanded', 'false');
-    overlay.classList.remove('is-open');
+    setMenuState(false);
     gsap.to(overlay, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'power3.inOut' });
   }
 
@@ -26,9 +31,7 @@ export function initNav(lenis) {
   navLinks.forEach((link) => link.addEventListener('click', smoothJump));
 
   menuBtn.addEventListener('click', () => {
-    open = !open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    overlay.classList.toggle('is-open', open);
+    setMenuState(!open);
     if (open) {
       gsap.fromTo(
         overlay,

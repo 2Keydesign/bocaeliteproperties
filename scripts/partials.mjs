@@ -32,7 +32,7 @@ export const nav = (active = '') => `  <div class="topnav-dock topnav-dock--inli
       </ul>
       <div class="topnav__right">
         <a href="/contact.html" class="btn btn--sm magnetic">Request a Viewing</a>
-        <button class="topnav__menu-btn magnetic" id="menu-toggle" aria-expanded="false" aria-controls="menu-overlay">
+        <button class="topnav__menu-btn magnetic" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="menu-overlay">
           <span></span><span></span>
         </button>
       </div>
