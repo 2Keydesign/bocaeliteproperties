@@ -1,4 +1,4 @@
-import { ROSS_HOUSE_PHOTOS } from '../js/gallery-data.js';
+import { MERIDIAN_HOUSE_PHOTOS } from '../js/gallery-data.js';
 
 /**
  * BOCA ELITE PROPERTIES — single source of truth for every listing on the site.
@@ -37,7 +37,7 @@ export const PROPERTIES = [
     summary:
       'Two storeys of open-plan living wrapped in floor-to-ceiling glass, with marble ' +
       'interiors, a private pool, a covered lanai and a rooftop terrace. Photographed in ' +
-      'full daylight — every room on this page is the actual house, nothing staged digitally.',
+      'full daylight — every gallery photograph shows the actual house, with no virtual staging.',
     // Location — deliberately imprecise in public until a viewing is scheduled.
     region: 'Southeast Florida',
     neighborhood: null,
@@ -65,9 +65,9 @@ export const PROPERTIES = [
       'Two-car garage',
       'Outdoor shower',
     ],
-    heroImage: '/assets/images/ross-house/hero-dusk-exterior.webp',
-    cardImage: '/assets/images/ross-house/aerial-01.webp',
-    photos: ROSS_HOUSE_PHOTOS,
+    heroImage: '/assets/images/meridian-house/hero-dusk-exterior.webp',
+    cardImage: '/assets/images/meridian-house/aerial-01.webp',
+    photos: MERIDIAN_HOUSE_PHOTOS,
     dataComplete: false,
   },
   {

@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { trackEvent } from './analytics.js';
 
 const CAPTIONS = [
   'Arrival, dusk',
@@ -6,7 +7,45 @@ const CAPTIONS = [
   'Kitchen',
   'Primary Suite',
   'Pool & Backyard',
+  'Meridian House, blue hour',
 ];
+
+function initMeridianNavigation(scrub, enter, reduced) {
+  const link = enter?.querySelector('a');
+  const finalImage = scrub.querySelector('.featured__layer--transition img');
+  if (!link || !finalImage) return;
+
+  link.addEventListener('click', (event) => {
+    trackEvent('meridian_enter', { property_id: 'meridian-house', mode: 'featured_story' });
+    const nativeTransition = 'onpageswap' in window && 'onpagereveal' in window;
+    if (reduced || nativeTransition || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    const rect = finalImage.getBoundingClientRect();
+    const overlay = document.createElement('div');
+    const clone = finalImage.cloneNode();
+    overlay.className = 'featured-transition-overlay';
+    Object.assign(overlay.style, {
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+    });
+    clone.removeAttribute('view-transition-name');
+    overlay.append(clone);
+    document.body.append(overlay);
+
+    gsap.to(overlay, {
+      left: 0,
+      top: 0,
+      width: '100vw',
+      height: '100vh',
+      duration: 0.9,
+      ease: 'power3.inOut',
+      onComplete: () => window.location.assign(link.href),
+    });
+  });
+}
 
 export function initFeatured() {
   const scrub = document.getElementById('featured-scrub');
@@ -15,12 +54,17 @@ export function initFeatured() {
   const numEl = document.getElementById('featured-num');
   const textEl = document.getElementById('featured-text');
   const introOverlay = document.getElementById('featured-intro-overlay');
+  const enter = document.getElementById('featured-enter');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  initMeridianNavigation(scrub, enter, reduced);
 
   if (introOverlay && reduced) gsap.set(introOverlay, { opacity: 1 });
 
   if (reduced) {
-    layers.forEach((layer, i) => gsap.set(layer, { opacity: i === 0 ? 1 : 0 }));
+    scrub.classList.add('is-reduced');
+    layers.forEach((layer, i) => gsap.set(layer, { opacity: i === layers.length - 1 ? 1 : 0 }));
+    if (enter) gsap.set(enter, { autoAlpha: 1 });
     return;
   }
 
@@ -54,5 +98,10 @@ export function initFeatured() {
 
   if (introOverlay) {
     tl.to(introOverlay, { opacity: 0, duration: 0.12, ease: 'none' }, 0.05);
+  }
+
+  if (enter) {
+    gsap.set(enter, { autoAlpha: 0 });
+    tl.to(enter, { autoAlpha: 1, duration: 0.09, ease: 'none' }, 0.89);
   }
 }

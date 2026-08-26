@@ -5,6 +5,7 @@
  */
 import { writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { PROPERTIES, STATUSES, fmtPrice, fmtSpec } from '../src/data/properties.js';
+import { getPropertyExperience } from '../src/data/property-experiences.js';
 import { SITE, pendingSiteFields } from '../src/data/site.js';
 import { HEAD_COMMON, BACKDROP, nav, FOOTER } from './partials.mjs';
 
@@ -158,11 +159,49 @@ function calculatorBlock(p) {
     </section>`;
 }
 
+function experienceBlock(p, experience) {
+  if (!experience || !p.heroImage) return '';
+
+  return `
+    <section class="property-experience" data-property-experience data-property-id="${esc(p.id)}"
+             data-manifest-url="${esc(experience.tour.manifestUrl)}" aria-labelledby="experience-title">
+      <div class="property-experience__stage">
+        <div class="property-experience__poster">
+          <img src="${esc(experience.poster.src)}" alt="${esc(experience.poster.alt)}"
+               data-experience-poster fetchpriority="high" decoding="async" />
+        </div>
+        <div class="property-experience__video-slot" data-experience-video aria-hidden="true"></div>
+        <div class="property-experience__scrim" aria-hidden="true"></div>
+        <div class="property-experience__intro">
+          <p class="eyebrow">Private presentation</p>
+          <h1 class="property-experience__title" id="experience-title">${esc(p.name)}</h1>
+          <p class="property-experience__deck">Florida light, open living and the complete home — presented from real property photography.</p>
+          ${experience.intro.teaser.disclosure ? `<p class="property-experience__disclosure">${esc(experience.intro.teaser.disclosure)}</p>` : ''}
+          <div class="property-experience__controls" data-experience-controls aria-hidden="true">
+            <button type="button" class="btn magnetic" data-experience-primary>Continue to the photo tour</button>
+            <button type="button" class="property-experience__replay" data-experience-replay>Replay introduction</button>
+          </div>
+          <p class="property-experience__status" data-experience-status role="status">${esc(experience.fallback.message)}</p>
+        </div>
+        <div class="property-experience__viewer" data-tour-viewer hidden>
+          <div class="property-experience__viewer-bar">
+            <div class="property-experience__zones" data-tour-zones aria-label="Tour zones"></div>
+            <button type="button" class="property-experience__close" data-tour-close aria-label="Close interactive tour">Close tour</button>
+          </div>
+          <iframe data-tour-frame hidden title="${esc(p.name)} interactive tour" loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+      </div>
+      <noscript><p class="property-experience__noscript"><a href="#gallery">Continue to the complete photo tour</a></p></noscript>
+    </section>`;
+}
+
 function page(p) {
   const title = `${p.name} — ${p.region} | ${SITE.brand}`;
   const desc = p.summary.slice(0, 180);
   const status = STATUSES[p.status];
   const hero = p.heroImage;
+  const experience = getPropertyExperience(p.id);
 
   return `<!doctype html>
 <html lang="en">
@@ -188,14 +227,16 @@ ${nav('listings')}
 
   <main id="main">
 
+${experienceBlock(p, experience)}
+
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span>
       <a href="/listings.html">Homes</a><span aria-hidden="true">/</span>
       <span aria-current="page">${esc(p.name)}</span>
     </nav>
 
-    <section class="prop-hero">
-      ${hero ? `<div class="prop-hero__media"><img src="${hero}" alt="${esc(p.name)}" fetchpriority="high" decoding="async" /></div>` : '<div class="prop-hero__media prop-hero__media--empty"><span>Photography in progress</span></div>'}
+    <section class="prop-hero${experience ? ' prop-hero--details' : ''}" id="property-details">
+      ${experience ? '' : hero ? `<div class="prop-hero__media"><img src="${hero}" alt="${esc(p.name)}" fetchpriority="high" decoding="async" /></div>` : '<div class="prop-hero__media prop-hero__media--empty"><span>Photography in progress</span></div>'}
       <div class="prop-hero__body">
         <span class="status-chip status-chip--${esc(status.tone)}">${esc(status.label)}</span>
         <h1 class="prop-hero__title">${esc(p.name)}</h1>
@@ -258,8 +299,12 @@ ${calculatorBlock(p)}
           </p>
         </div>
         <div>
-          <form class="contact__form" id="contact-form" novalidate>
-            <input type="hidden" name="property" value="${esc(p.name)}" />
+          <form class="contact__form" id="contact-form" action="/api/leads" method="post" novalidate>
+            <input type="hidden" name="property_id" value="${esc(p.id)}" />
+            <div class="contact__honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="field">
               <input type="text" id="name" name="name" required autocomplete="name" placeholder=" " />
               <label for="name">Full name</label>
@@ -276,9 +321,14 @@ ${calculatorBlock(p)}
               <textarea id="message" name="message" rows="3" placeholder=" "></textarea>
               <label for="message">Message (optional)</label>
             </div>
+            <label class="contact__consent">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree that BOCA ELITE PROPERTIES may use these details to respond to my enquiry.</span>
+            </label>
             <button type="submit" class="btn magnetic">Request viewing</button>
+            <p class="contact__error" id="contact-error" role="alert" tabindex="-1" hidden></p>
           </form>
-          <div class="contact__success" id="contact-success" hidden>
+          <div class="contact__success" id="contact-success" role="status" tabindex="-1" hidden>
             <p>Request received. A BOCA ELITE PROPERTIES associate will follow up within one business day.</p>
           </div>
         </div>

@@ -4,16 +4,20 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "gen": "node scripts/gen-property-pages.mjs && node scripts/gen-pages.mjs && node scripts/gen-seo.mjs",
+    "gen": "node scripts/validate-deployment.mjs && node scripts/gen-experience-assets.mjs && node scripts/gen-property-pages.mjs && node scripts/gen-pages.mjs && node scripts/gen-seo.mjs",
     "dev": "npm run gen && vite",
     "build": "npm run gen && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server.mjs",
+    "test": "npm run gen && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "gsap": "^3.12.7",
-    "lenis": "^1.1.19"
+    "lenis": "^1.1.19",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
+    "@playcanvas/supersplat-viewer": "1.30.2",
     "vite": "^5.4.11"
   }
 }

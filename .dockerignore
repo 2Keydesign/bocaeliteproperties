@@ -2,8 +2,33 @@ node_modules
 dist
 .git
 .gitignore
+.claude/
+**/.claude/**
+.codex/
+.stfolder/
+.stignore
+.env*
 *.log
 .DS_Store
+Screenshot*.png
+**/Screenshot*.png
+screenshots/
+**/screenshots/
+PROJECT CREDENTIALS/
+ROSS HOUSE PICTURE /
+ROSS HOUSE PICTURE*/
+raw-source/
+**/raw-source/**
+source-capture/
+**/source-capture/**
+private-media/
+**/private-media/**
+private/
+**/private/**
+.worktrees/
+**/.worktrees/**
+worktrees/
+*.worktree/
 # generated at build time by scripts/gen-*.mjs
 property-*.html
 listings.html

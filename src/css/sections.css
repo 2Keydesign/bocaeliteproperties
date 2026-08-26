@@ -60,10 +60,15 @@
 .featured__intro-overlay .eyebrow { color: rgb(255 255 255 / 0.75); }
 .featured__intro-overlay .h2 { color: #fff; max-width: 14ch; }
 .featured__intro-overlay .deck { color: rgb(255 255 255 / 0.82); }
-.featured__scrub { height: 260vh; position: relative; }
+.featured__scrub { height: 320vh; position: relative; }
+.featured__scrub.is-reduced { height: 100vh; }
 .featured__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .featured__layer { position: absolute; inset: 0; opacity: 0; }
 .featured__layer img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+.featured__layer--transition img {
+  view-transition-name: meridian-hero;
+  contain: layout;
+}
 .featured__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--night) / 0.75), transparent 55%); }
 .featured__caption {
   position: absolute; left: var(--gutter); bottom: var(--sp-6); z-index: 1;
@@ -76,6 +81,35 @@
 }
 .featured__caption-num { font-family: var(--font-display); color: var(--accent); font-size: 1.2rem; }
 .featured__caption-text { font-size: 0.9rem; font-weight: 600; }
+.featured__enter {
+  position: absolute; z-index: 3; right: var(--gutter); bottom: var(--sp-6);
+  width: min(430px, calc(100vw - var(--gutter) * 2));
+  padding: var(--sp-5);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: var(--radius-lg);
+  color: var(--text-1-on-dark);
+  background: rgb(var(--night) / 0.68);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-glow);
+  visibility: hidden;
+}
+.featured__enter .eyebrow { color: var(--accent-gold); margin-bottom: var(--sp-2); }
+.featured__enter-title {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.08;
+}
+.featured-transition-overlay {
+  position: fixed; z-index: 10000; overflow: hidden; pointer-events: none;
+  background: rgb(var(--night));
+}
+.featured-transition-overlay img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 720px) {
+  .featured__caption { bottom: auto; top: var(--sp-5); }
+  .featured__enter { right: var(--gutter); bottom: var(--sp-4); }
+}
 .featured__specs {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-5);
   padding: var(--sp-7) var(--gutter) 0; max-width: 1280px; margin: 0 auto;
@@ -168,9 +202,10 @@
 .location-text { text-align: center; max-width: 640px; margin: 0 auto var(--sp-6); }
 .location-text .h2 { margin-left: auto; margin-right: auto; max-width: none; }
 .location-note {
-  margin-top: var(--sp-4); font-size: 0.78rem; color: var(--text-3);
+  margin-top: var(--sp-4); font-size: 0.78rem; color: rgb(24 61 69);
   text-align: center;
 }
+.location-note a { color: rgb(24 61 69); text-decoration: underline; }
 
 /* ============ PORTFOLIO GRID ============ */
 .portfolio__grid {
@@ -243,6 +278,22 @@
   box-shadow: var(--glass-glow);
 }
 .contact__form .btn { margin-top: var(--sp-6); align-self: flex-start; }
+.contact__form button[disabled] { opacity: 0.62; cursor: wait; }
+.contact__honeypot {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important; white-space: nowrap !important;
+}
+.contact__consent {
+  display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px;
+  margin-top: var(--sp-3); color: var(--text-2-on-dark); font-size: 0.78rem; line-height: 1.45;
+}
+.contact__consent input { margin-top: 3px; accent-color: var(--accent-gold); }
+.contact__error {
+  width: 100%; margin: var(--sp-3) 0 0; padding: 10px 13px;
+  border: 1px solid rgb(255 170 150 / 0.55); border-radius: var(--radius-md);
+  color: #ffd6cc; background: rgb(120 25 20 / 0.24); font-size: 0.83rem;
+}
 .contact__success { margin-top: var(--sp-7); color: var(--accent-gold); font-family: var(--font-display); font-size: 1.2rem; }
 @media (min-width: 900px) { .contact__grid { grid-template-columns: 1fr 1fr; align-items: start; } }
 

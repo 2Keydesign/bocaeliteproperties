@@ -1,6 +1,6 @@
-const BASE = '/assets/images/ross-house/';
+const BASE = '/assets/images/meridian-house/';
 
-export const ROSS_HOUSE_PHOTOS = [
+export const MERIDIAN_HOUSE_PHOTOS = [
   { file: 'hero-dusk-exterior', cat: 'exterior', label: 'Dusk Exterior' },
   { file: 'entry-day', cat: 'exterior', label: 'Entry' },
   { file: 'aerial-01', cat: 'exterior', label: 'Aerial View' },
