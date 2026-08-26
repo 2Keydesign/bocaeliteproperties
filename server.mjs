@@ -130,8 +130,11 @@ async function readyPool() {
 
 function clientIp(req) {
   if (process.env.TRUST_PROXY === '1') {
-    const first = req.headers['x-forwarded-for']?.split(',')[0]?.trim();
-    if (first) return first;
+    // This deployment has exactly one trusted edge proxy (Traefik). Use the
+    // right-most hop that Traefik appends, never a caller-supplied left-most
+    // value, so spoofed X-Forwarded-For entries cannot bypass rate limiting.
+    const forwarded = req.headers['x-forwarded-for']?.split(',').at(-1)?.trim();
+    if (forwarded) return forwarded;
   }
   return req.socket.remoteAddress || 'unknown';
 }

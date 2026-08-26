@@ -49,6 +49,12 @@ test('staging static responses cannot be stored in a shared cache', async () => 
   );
 });
 
+test('single trusted proxy mode ignores caller-controlled left-most forwarded hops', async () => {
+  const server = await source('server.mjs');
+  assert.match(server, /\['x-forwarded-for'\]\?\.split\(','\)\.at\(-1\)/);
+  assert.doesNotMatch(server, /\['x-forwarded-for'\]\?\.split\(','\)\[0\]/);
+});
+
 test('all property sources use the neutral public image namespace', async () => {
   const files = [
     'index.html',
